@@ -2067,3 +2067,6 @@ body::after { mix-blend-mode: normal; opacity: 0.025; }
   .ccard-link .ccard__title { font-size: clamp(1.75rem, 2.1vw, 2.75rem); }
 }
 .bigname { font-size: min(22.5cqw, 27rem); }
+@media (min-width: 1440px) {
+  .hero { --hp: clamp(300px, calc(var(--hh) * 0.5), 600px); }
+}
