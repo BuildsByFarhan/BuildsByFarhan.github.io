@@ -1904,3 +1904,14 @@ html.calm .peek { display: none; }
 @media (min-width: 1024px) and (max-height: 760px) {
   .hero__cue { display: none; }
 }
+
+/* Header: menu centred on the page, clock inside the bar beside the button */
+@media (min-width: 768px) {
+  .site-header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .brand { justify-self: start; }
+  .localtime { display: none; }
+}
+@media (min-width: 1100px) {
+  .header-r { display: flex; flex-direction: row-reverse; align-items: center; gap: 18px; }
+  .localtime { display: inline-flex; position: static; }
+}
