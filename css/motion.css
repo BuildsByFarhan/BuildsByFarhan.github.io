@@ -1,0 +1,174 @@
+html { --intro-d: 80ms; }
+html.intro-late { --intro-d: 1150ms; }
+
+@keyframes fa-rise { from { transform: translate3d(0, 105%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes fa-fadeup { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes fa-fadeup-10 { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+@keyframes fa-fadeup-8 { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+@keyframes fa-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fa-portrait { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+@keyframes fa-glow-in { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes fa-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fa-shut-up { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -100%, 0); } }
+@keyframes fa-shut-down { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 100%, 0); } }
+@keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
+@keyframes fa-belt-ltr { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes fa-belt-rtl { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes fa-drift-a { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(120px, 80px, 0); } }
+@keyframes fa-drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100px, -60px, 0); } }
+@keyframes fa-cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(8px); opacity: 0; } 100% { transform: translateY(8px); opacity: 0; } }
+@keyframes fa-spin { to { transform: rotate(360deg); } }
+@keyframes fa-tick { from { transform: scale(0.6); } to { transform: scale(1); } }
+@keyframes fa-pulse { from { transform: scale(1); opacity: 0.6; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes fa-blink { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: var(--ease-out); }
+
+  /* Loader */
+  html.js:not(.calm).is-loading .loader { animation: loader-failsafe 0s linear 2.4s forwards; }
+  html.js:not(.calm).is-loading .loader__center { animation: fa-fade 120ms var(--ease-out) both; }
+  html.js:not(.calm).is-loading .loader__bar-fill { animation: fa-bar 900ms cubic-bezier(0.33, 1, 0.68, 1) 100ms both; }
+  html.js:not(.calm).is-loading .loader__top { animation: fa-shut-up 450ms var(--ease-in-out) 1100ms both; }
+  html.js:not(.calm).is-loading .loader__bottom { animation: fa-shut-down 450ms var(--ease-in-out) 1100ms both; }
+
+  /* Hero intro (pure CSS, so it always finishes) */
+  html.js:not(.calm) .hero__status,
+  html.js:not(.calm) .hero__build,
+  html.js:not(.calm) .hero__side { animation: fa-fadeup 600ms var(--ease-reveal) calc(var(--intro-d) + 200ms) both; }
+  html.js:not(.calm) .hero__portrait { animation: fa-portrait 700ms var(--ease-reveal) var(--intro-d) both; }
+  html.js:not(.calm) .hero__glow, html.js:not(.calm) .hero__portrait-glow { animation: fa-glow-in 900ms var(--ease-out) var(--intro-d) both; }
+  html.js:not(.calm) .hero__title { animation: fa-fadeup 650ms var(--ease-reveal) var(--intro-d) both; }
+  html.js:not(.calm) .hero__cue span { animation: fa-cue 1600ms var(--ease-in-out) calc(var(--intro-d) + 800ms) infinite; }
+  html.js:not(.calm).has-scrolled .hero__cue span { animation: none; }
+  @media (min-width: 1024px) {
+    html.js:not(.calm) .hero__title { animation: none; }
+    html.js:not(.calm) .hero__title .line__in { animation: fa-rise 650ms var(--ease-reveal) calc(var(--intro-d) + var(--i, 0) * 50ms) both; }
+  }
+
+  /* Rotating phrase and hero line */
+  html.js:not(.calm) .hero__phrase-item { transform: translate3d(0, 35%, 0); }
+  html.js:not(.calm) .hero__phrase-item.is-active { transform: none; opacity: 1; transition: transform 420ms var(--ease-reveal) 120ms, opacity 420ms var(--ease-reveal) 120ms; }
+  html.js:not(.calm) .hero__phrase-item.is-out { transform: translate3d(0, -35%, 0); opacity: 0; transition: transform 260ms var(--ease-out), opacity 260ms var(--ease-out); }
+  html.js:not(.calm) .hero__line { transition: opacity 300ms var(--ease-out); }
+  html.js:not(.calm) .chip::before { transition: opacity var(--dur-ui) var(--ease-out); }
+
+  /* Background drift */
+  html.js:not(.calm) .bg__glow-a { animation: fa-drift-a 26s var(--ease-in-out) infinite alternate; }
+  html.js:not(.calm) .bg__glow-b { animation: fa-drift-b 34s var(--ease-in-out) infinite alternate; }
+  html.js:not(.calm) .bg.is-paused .bg__glow-a, html.js:not(.calm) .bg.is-paused .bg__glow-b { animation-play-state: paused; }
+
+  /* Header and nav */
+  html:not(.calm) .site-header::before { transition: opacity var(--dur-ui) var(--ease-out); }
+  html.js:not(.calm) .pillnav__hl.is-ready::before,
+  html.js:not(.calm) .pillnav__hl.is-ready::after { transition: clip-path 380ms var(--ease-reveal); }
+  html:not(.calm) .cta-pill__arrow { transition: transform var(--dur-ui) var(--ease-out); }
+
+  /* Small UI */
+  html:not(.calm) .btn { transition: transform var(--dur-ui) var(--ease-out); }
+  html:not(.calm) .btn-primary:hover { transform: translateY(-1px); }
+  html:not(.calm) .link-arrow .ar, html:not(.calm) .link-arrow .ar-ne, html:not(.calm) .btn-round span { transition: transform var(--dur-ui) var(--ease-out); }
+
+  /* Reveals: pre-state only for elements JS found below the fold */
+  html.js:not(.calm) .rv.is-pending { opacity: 0; transform: translate3d(0, 24px, 0); }
+  html.js:not(.calm) .rv.is-in { transition: opacity 800ms var(--ease-reveal) calc(var(--rv-i, 0) * 70ms), transform 800ms var(--ease-reveal) calc(var(--rv-i, 0) * 70ms); }
+  html.js:not(.calm) .rv-lines.is-pending .line__in { transform: translate3d(0, 105%, 0); }
+  html.js:not(.calm) .rv-lines.is-in .line__in { transition: transform 900ms var(--ease-reveal) calc(var(--li, 0) * 80ms); }
+  html.js:not(.calm) .rv.is-instant, html.js:not(.calm) .rv-lines.is-instant .line__in { transition: none; }
+  html.js:not(.calm) .tl__item.is-pending .tl__dot-fill { opacity: 0; }
+  html.js:not(.calm) .tl__item.is-in .tl__dot-fill { transition: opacity 300ms var(--ease-out) 200ms; }
+
+  /* Project rows (CSS hover works without JS too) */
+  @media (min-width: 1024px) and (hover: hover) {
+    html:not(.calm) .prow__fill { transition: clip-path 360ms var(--ease-out); }
+    html:not(.calm) .prow:hover .prow__fill, html:not(.calm) .prow:focus-within .prow__fill { transition: clip-path 520ms var(--ease-reveal); }
+    html:not(.calm) .prow__name { transition: transform 520ms var(--ease-reveal); }
+    html:not(.calm) .prow:hover .prow__name, html:not(.calm) .prow:focus-within .prow__name { transform: translate3d(12px, 0, 0); }
+    html:not(.calm) .prow__read { opacity: 0.75; transition: opacity 300ms var(--ease-out); }
+    html:not(.calm) .prow:hover .prow__read, html:not(.calm) .prow:focus-within .prow__read { opacity: 1; }
+    html:not(.calm) .prow__media { transition: transform 600ms var(--ease-reveal); }
+    html:not(.calm) .prow:hover .prow__media { transform: translate3d(0, -8px, 0) scale(1.12) rotate(-3deg); z-index: 3; }
+    html:not(.calm) .prow__media-shadow { transition: opacity 600ms var(--ease-reveal); }
+    html:not(.calm) .prow:hover .prow__media-shadow { opacity: 1; }
+    html:not(.calm) .case-card__media .plate { transition: transform 600ms var(--ease-reveal); }
+    html:not(.calm) .case-card:hover .case-card__media .plate { transform: scale(1.04); }
+  }
+
+  /* Case cards */
+  html:not(.calm) .case-card { transition: transform 400ms var(--ease-reveal); }
+  html:not(.calm) .case-card:hover { transform: translate3d(0, -4px, 0); }
+  html.js:not(.calm) .case-card__spot { transition: opacity 300ms var(--ease-out); }
+  html.js:not(.calm) .case-card.is-spot .case-card__spot { opacity: 1; }
+
+  /* VIEW disc and cursor */
+  html.js:not(.calm) .viewdisc__in { transition: transform 220ms var(--ease-out); }
+  html.js:not(.calm) .viewdisc.is-on .viewdisc__in { transition: transform 320ms var(--ease-reveal); }
+  html.js:not(.calm) .cursor__dot, html.js:not(.calm) .cursor__ring { transition: opacity var(--dur-fast) var(--ease-out); }
+  html.js:not(.calm) .cursor__ring-in, html.js:not(.calm) .cursor__ring-fill { transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out); }
+  html.js:not(.calm) .cursor.is-down .cursor__ring-in { transition-duration: var(--dur-fast); }
+
+  /* Accordions, rows, tabs */
+  html.js:not(.calm) .acc__item[open] > .acc__body > * { animation: fa-fadeup-10 360ms var(--ease-reveal) both; }
+  html.js:not(.calm) .acc__item[open] .acc__diagram svg { animation: fa-wipe 600ms var(--ease-reveal) 120ms both; }
+  html:not(.calm) .acc__icon .bar-v, html:not(.calm) .xrow__toggle-icon .bar-v, html:not(.calm) .acc__icon .fill, html:not(.calm) .xrow__toggle-icon .fill { transition: transform 250ms var(--ease-out), opacity 250ms var(--ease-out); }
+  html.js:not(.calm) .xrow.is-open .xrow__panel > * { animation: fa-fadeup-10 360ms var(--ease-reveal) both; }
+  html.js:not(.calm) .xrow.is-shown { animation: fa-fade 240ms var(--ease-out) both; }
+  html.js:not(.calm) .tabpanel.is-entering { animation: fa-fadeup-8 280ms var(--ease-reveal) both; }
+  html.js:not(.calm) .tabs__ink.is-ready { transition: transform 380ms var(--ease-reveal); }
+  html.js:not(.calm) .copy.is-blink { animation: fa-blink 300ms var(--ease-out); }
+
+  /* Process */
+  html.js:not(.calm) .process__dot { display: block; }
+  html.js:not(.calm) .process.is-live .pstep__mark-fill { opacity: 0; transition: opacity 300ms var(--ease-out); }
+  html.js:not(.calm) .process.is-live .pstep.is-lit .pstep__mark-fill { opacity: 1; }
+
+  /* Marquees */
+  html.js:not(.calm) .stack.is-marquee .stack__viewport,
+  html.js:not(.calm) .proof.is-marquee .proof__viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  html.js:not(.calm) .stack.is-marquee .stack__belt { display: flex; width: max-content; animation: fa-belt-ltr var(--dur, 30s) linear infinite; animation-play-state: paused; }
+  html.js:not(.calm) .stack.is-marquee .stack__track { flex-wrap: nowrap; flex: none; padding-right: 8px; }
+  html.js:not(.calm) .withstrip.is-marquee .stack__track { padding-right: 28px; }
+  html.js:not(.calm) .stack.is-marquee.is-run .stack__belt { animation-play-state: running; }
+  html.js:not(.calm) .stack.is-marquee.is-run:hover .stack__belt,
+  html.js:not(.calm) .stack.is-marquee.is-run:focus-within .stack__belt,
+  html.js:not(.calm) :is(.prow, .case-card, .xrow, .case-hero__text):focus-within .stack.is-marquee .stack__belt,
+  html.js:not(.calm).marquee-paused .stack.is-marquee .stack__belt { animation-play-state: paused; }
+
+  html.js:not(.calm) .proof.is-marquee .proof__belt { display: flex; width: max-content; animation: fa-belt-rtl var(--dur, 66s) linear infinite; animation-play-state: paused; }
+  html.js:not(.calm) .proof.is-marquee .proof__track { display: flex; width: auto; max-width: none; margin: 0; padding: 0 20px 0 0; gap: 20px; flex: none; }
+  html.js:not(.calm) .proof.is-marquee .proof__card { width: 300px; flex: none; }
+  html.js:not(.calm) .proof.is-marquee.is-run .proof__belt { animation-play-state: running; }
+  html.js:not(.calm) .proof.is-marquee.is-run .proof__viewport:hover .proof__belt,
+  html.js:not(.calm) .proof.is-marquee.is-run .proof__viewport:focus-within .proof__belt,
+  html.js:not(.calm).marquee-paused .proof.is-marquee .proof__belt { animation-play-state: paused; }
+  @media (min-width: 768px) { html.js:not(.calm) .proof.is-marquee .proof__card { width: 380px; } }
+
+  /* Console */
+  html.js:not(.calm) .cstep.is-running .i-run { animation: fa-spin 700ms linear infinite; }
+  html.js:not(.calm) .cstep.is-ticked .i-done { animation: fa-tick 240ms var(--ease-reveal) both; }
+  html.js:not(.calm) .console__rail-fill.is-anim { transition: transform 400ms var(--ease-out); }
+  html.js:not(.calm) .console__btn.is-pulse::after { animation: fa-pulse 900ms var(--ease-out) both; }
+  html.js:not(.calm) .console__result b::after { transition: clip-path 500ms var(--ease-reveal); }
+
+  /* Contact cards */
+  html:not(.calm) .ccard__fill { transition: opacity 300ms var(--ease-out); }
+  html:not(.calm) .ccard__arrow span, html:not(.calm) .ccard__title { transition: transform 300ms var(--ease-out); }
+}
+
+@keyframes fa-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Without motion: static, nothing hidden, duplicates never shown */
+html.calm .stack__track[aria-hidden], html.calm .proof__track[aria-hidden] { display: none !important; }
+html.calm .stack__belt, html.calm .proof__belt { animation: none !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .stack__track[aria-hidden], .proof__track[aria-hidden] { display: none !important; }
+  .loader { display: none !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+html.calm .loader { display: none !important; }
+html.calm .viewdisc, html.calm .cursor { display: none !important; }

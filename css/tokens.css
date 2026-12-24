@@ -1,0 +1,119 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans Outline";
+  src: url("../fonts/instrument-sans-outline.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #07140F;
+  --bg-2: #0A1C15;
+  --bg-deep: #050F0B;
+  --panel: #0F2A20;
+  --panel-2: #153829;
+  --line: rgba(150, 194, 170, 0.16);
+  --line-2: rgba(150, 194, 170, 0.28);
+  --line-strong: #5CA382;
+
+  --ink: #EEFFF6;
+  --text: #C3E3D2;
+  --muted: #93C2A9;
+  --faint: #87BA9F;
+  --accent: #6FF2B0;
+
+  --blue: #0B8A55;
+  --blue-hover: #097A4B;
+  --blue-deep: #0A5C3A;
+  --glow: #12C47A;
+  --on-blue: #FFFFFF;
+
+  --ok: #FFC46B;
+  --focus: #9CFFD0;
+  --btn-bg: #EEFFF6;
+  --btn-ink: #07140F;
+  --selection-bg: #0B8A55;
+  --selection-ink: #FFFFFF;
+  --todo-ink: #6FF2B0;
+  --todo-bg: rgba(111, 242, 176, 0.08);
+  --todo-border: rgba(111, 242, 176, 0.45);
+
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-hero: clamp(2rem, 10vw, 3.5rem);
+  --fs-display: clamp(2.5rem, 1rem + 5.2vw, 5.5rem);
+  --fs-page: clamp(2.5rem, 1rem + 4.6vw, 5rem);
+  --fs-row: clamp(1.75rem, 1rem + 2.6vw, 3rem);
+  --fs-build: clamp(2rem, 1rem + 2.4vw, 3rem);
+  --fs-h3: clamp(1.375rem, 1rem + 1.2vw, 2rem);
+  --fs-h4: 1.25rem;
+  --fs-stat: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  --fs-lead: clamp(1.375rem, 1rem + 1.6vw, 2.25rem);
+  --fs-body-lg: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-mono: 0.75rem;
+  --fs-footer-email: clamp(1.25rem, 6.4vw, 2.25rem);
+  --fs-bigname: min(20vw, 18rem);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px; --s-11: 160px;
+
+  --gutter: clamp(20px, 4vw, 56px);
+  --maxw: 1328px;
+  --section-y: clamp(96px, 11vw, 160px);
+  --header-h: 64px;
+  --col-gap: 16px;
+
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --r-round: 50%;
+
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 32px 64px -28px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(111, 242, 176, 0.10);
+  --glass-bg: rgba(10, 28, 21, 0.96);
+  --glass-blur: none;
+
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-ui: 240ms;
+  --dur-base: 360ms;
+  --dur-slow: 650ms;
+  --dur-reveal: 900ms;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bg: rgba(10, 28, 21, 0.72);
+    --glass-blur: blur(14px) saturate(140%);
+  }
+}
+
+@media (min-width: 768px) {
+  :root { --header-h: 72px; --col-gap: 24px; }
+}
+@media (min-width: 1024px) {
+  :root { --fs-hero: clamp(2.75rem, calc((100vw - 560px) / 11.4), 4.875rem); }
+}
