@@ -214,7 +214,6 @@
       if (v > it.v) {
         it.v = v;
         it.fill.style.clipPath = v >= 1 ? 'none' : 'inset(-10% ' + ((1 - v) * 100).toFixed(1) + '% -10% -5%)';
-        it.f.style.transform = v >= 1 ? '' : 'translate3d(' + ((1 - v) * -14).toFixed(1) + 'px,0,0)';
       }
     });
   }
