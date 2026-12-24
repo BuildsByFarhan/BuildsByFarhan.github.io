@@ -2036,3 +2036,34 @@ p, dd, .tl__title { text-wrap: pretty; }
   .hero__side .hero__lines { grid-column: 1; }
 }
 @media (min-width: 1024px) { .case-hero__media .plate.plate-cover { aspect-ratio: 1; } }
+
+/* ---------- Full-width alignment: content edges match the header at every size ---------- */
+:root { --maxw: 2088px; }
+@media (min-width: 1280px) {
+  .prow { grid-template-columns: 64px minmax(0, 1fr) auto clamp(380px, 28vw, 620px) 112px; column-gap: clamp(24px, 2vw, 44px); }
+  .next .prow { grid-template-columns: 120px minmax(0, 1fr) auto clamp(380px, 28vw, 620px) 24px; }
+  .prow__name { font-size: clamp(2.5rem, 2.45vw, 3.5rem); text-wrap: balance; }
+  .prow__main > .stack { max-width: 760px; }
+  .prow__year { white-space: nowrap; }
+}
+@media (min-width: 1440px) {
+  .intro__statement { max-width: 40ch; font-size: clamp(2.25rem, 2.3vw, 3rem); }
+}
+
+/* ---------- Lighter on older graphics cards: no live blur, no full-screen blending ---------- */
+:root { --glass-bg: rgba(10, 28, 21, 0.95); --glass-blur: none; }
+.site-header .pillnav ul, .site-header .cta-pill { background: rgba(10, 28, 21, 0.6); }
+body::after { mix-blend-mode: normal; opacity: 0.025; }
+.cursor__dot { mix-blend-mode: normal; }
+.site-header::before { background: #0A1C15; }
+.intro__w { white-space: nowrap; }
+@media (min-width: 1024px) {
+  .skills__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .case-hero__media .plate.plate-cover { aspect-ratio: 8 / 5; }
+}
+@media (min-width: 1280px) {
+  .contact-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .ccards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: stretch; }
+  .ccard-link .ccard__title { font-size: clamp(1.75rem, 2.1vw, 2.75rem); }
+}
+.bigname { font-size: min(22.5cqw, 27rem); }
