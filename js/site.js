@@ -509,7 +509,7 @@
   }, { passive: true });
 
   /* Page curtain: the destination's name covers the screen, then wipes up on the next page. */
-  var NAMES = { index: 'Home', work: 'Work', about: 'About', contact: 'Contact', servemind: 'ServeMind', recruitment: 'Recruitment suite', 'whatsapp-agent': 'WhatsApp agent', updater: 'Updater', placefy: 'Placefy', svetlacno: 'SvetLacno', 'model-kombat': 'Model Kombat' };
+  var NAMES = { index: 'Home', work: 'Work', about: 'About', contact: 'Contact', servemind: 'ServeMind', 'automation-suite': 'Automation suite', 'whatsapp-agent': 'WhatsApp agent', updater: 'Updater', placefy: 'Placefy', svetlacno: 'SvetLacno', 'model-kombat': 'Model Kombat' };
   d.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest ? e.target.closest('a[href]') : null;

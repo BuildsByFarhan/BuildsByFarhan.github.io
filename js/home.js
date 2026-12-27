@@ -227,7 +227,7 @@
   var h = document.documentElement;
   var items = [].slice.call(document.querySelectorAll('details.acc__item[name="build"]'));
   if (!items.length || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var MAP = ['recruitment.html', 'recruitment.html', 'whatsapp-agent.html', 'updater.html', 'placefy.html', 'servemind.html'];
+  var MAP = ['automation-suite.html', 'servemind.html', 'placefy.html', 'whatsapp-agent.html', 'model-kombat.html', 'svetlacno.html', 'updater.html', 'servemind.html'];
   function plateFor(href) {
     var a = document.querySelector('.prow a[href="' + href + '"]');
     var row = a && a.closest('.prow');
