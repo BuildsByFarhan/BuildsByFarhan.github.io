@@ -323,8 +323,6 @@
   var HOT = 'a, button, summary, [role="tab"], .chip, label, input, select, textarea';
   function viewTarget(el) {
     if (!el || !el.closest) return null;
-    var row = el.closest('.prow[data-view]');
-    if (row) return deskMQ.matches ? row : null;
     return el.closest('a[data-view]');
   }
   function initCursor() {
@@ -527,4 +525,71 @@
     w.setTimeout(function () { w.location.href = href; }, 420);
   });
   w.addEventListener('pageshow', function (e) { if (e.persisted) h.classList.remove('curtain-out', 'curtain-in'); });
+})();
+
+/* Project rows: the picture lifts out of its slot and follows the pointer while the row is hovered. */
+(function () {
+  'use strict';
+  var d = document, w = window, h = d.documentElement;
+  var rows = [].slice.call(d.querySelectorAll('.prow[data-view]'));
+  if (!rows.length || !w.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var desk = w.matchMedia('(min-width: 1024px)');
+  var lift = d.createElement('div');
+  lift.className = 'lift'; lift.setAttribute('aria-hidden', 'true');
+  lift.innerHTML = '<div class="lift__in"></div><span class="lift__tag">View</span>';
+  d.body.appendChild(lift);
+  var box = lift.firstChild, cur = null, raf = 0, mx = -1, my = -1, W = 0, H = 0, x = 0, y = 0, tx = 0, ty = 0;
+  function draw() {
+    var rot = Math.max(-7, Math.min(7, (tx - x) * 0.05));
+    lift.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+  }
+  function loop() {
+    raf = 0;
+    if (!cur) return;
+    x += (tx - x) * 0.17; y += (ty - y) * 0.17;
+    draw();
+    if (Math.abs(tx - x) > 0.2 || Math.abs(ty - y) > 0.2) raf = w.requestAnimationFrame(loop);
+  }
+  function place() {
+    tx = mx + 30 + W > w.innerWidth - 12 ? mx - 30 - W : mx + 30;
+    ty = Math.max(84, Math.min(w.innerHeight - H - 14, my - H / 2));
+    if (!raf) raf = w.requestAnimationFrame(loop);
+  }
+  function drop() {
+    if (cur) cur.classList.remove('is-lifted');
+    cur = null; lift.classList.remove('is-on');
+  }
+  function pick(row) {
+    var plate = row.querySelector('.prow__media .plate');
+    if (!plate) return drop();
+    var r = plate.getBoundingClientRect(), was = cur;
+    if (cur) cur.classList.remove('is-lifted');
+    cur = row; W = plate.offsetWidth; H = plate.offsetHeight;
+    var c = plate.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('img'), function (i) { i.loading = 'eager'; });
+    box.textContent = ''; box.appendChild(c);
+    lift.style.width = W + 'px'; lift.style.height = H + 'px';
+    if (!was) { x = r.left; y = r.top; draw(); }
+    row.classList.add('is-lifted'); lift.classList.add('is-on');
+  }
+  function check(el) {
+    var row = el && el.closest && desk.matches && !h.classList.contains('calm') ? el.closest('.prow[data-view]') : null;
+    if (!row) { if (cur) drop(); return; }
+    if (row !== cur) pick(row);
+    if (cur) place();
+  }
+  d.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    mx = e.clientX; my = e.clientY; check(e.target);
+  }, { passive: true });
+  w.addEventListener('scroll', function () { if (mx >= 0) check(d.elementFromPoint(mx, my)); }, { passive: true });
+  h.addEventListener('pointerleave', function () { mx = -1; drop(); });
+  w.addEventListener('blur', drop);
+  rows.forEach(function (row) {
+    row.addEventListener('click', function (e) {
+      if (!desk.matches || e.defaultPrevented || e.target.closest('a, button') || String(w.getSelection())) return;
+      var a = row.querySelector('.prow__link');
+      if (a) a.click();
+    });
+  });
 })();
