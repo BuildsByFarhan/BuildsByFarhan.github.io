@@ -315,19 +315,14 @@
     each(d.querySelectorAll('[data-marquee-toggle]'), function (b) { b.hidden = true; });
   });
 
-  /* Custom cursor and VIEW disc */
+  /* Custom cursor */
   var cursor = null, disc = null;
-  var px = -100, py = -100, rx = -100, ry = -100, dx = -100, dy = -100;
+  var px = -100, py = -100, rx = -100, ry = -100;
   var pointerIn = false, overView = false;
   var cursorTick = null;
   var HOT = 'a, button, summary, [role="tab"], .chip, label, input, select, textarea';
-  function viewTarget(el) {
-    if (!el || !el.closest) return null;
-    return el.closest('a[data-view]');
-  }
   function initCursor() {
     if (calm() || !fine() || cursor) return;
-    var hasViews = d.querySelector('[data-view]');
     cursor = d.createElement('div');
     cursor.className = 'cursor';
     cursor.setAttribute('aria-hidden', 'true');
@@ -335,13 +330,6 @@
     d.body.appendChild(cursor);
     var ring = cursor.querySelector('.cursor__ring');
     var dot = cursor.querySelector('.cursor__dot');
-    if (hasViews && !disc) {
-      disc = d.createElement('div');
-      disc.className = 'viewdisc';
-      disc.setAttribute('aria-hidden', 'true');
-      disc.innerHTML = '<span class="viewdisc__in">VIEW</span>';
-      d.body.appendChild(disc);
-    }
     h.classList.add('has-cursor');
     var lastMove = 0;
     d.addEventListener('pointermove', onMove, { passive: true });
@@ -355,37 +343,23 @@
       if (!cursor) return;
       h.classList.remove('kbd');
       px = e.clientX; py = e.clientY;
-      if (!pointerIn) { rx = px; ry = py; dx = px; dy = py; pointerIn = true; }
+      if (!pointerIn) { rx = px; ry = py; pointerIn = true; }
       cursor.classList.add('is-on');
       var t = e.target;
       cursor.classList.toggle('is-link', !!(t && t.closest && t.closest(HOT)));
-      var v = viewTarget(t);
-      overView = !!v;
-      cursor.classList.toggle('is-hidden', overView);
-      if (disc) disc.classList.toggle('is-on', overView);
       lastMove = 1;
     }
     function onDown() { if (cursor) cursor.classList.add('is-down'); }
     function onUp() { if (cursor) cursor.classList.remove('is-down'); }
-    function onLeave() { if (cursor) cursor.classList.remove('is-on'); if (disc) disc.classList.remove('is-on'); pointerIn = false; }
+    function onLeave() { if (cursor) cursor.classList.remove('is-on'); pointerIn = false; }
     function onKey(e) { if (e.key === 'Tab') h.classList.add('kbd'); }
     cursorTick = function () {
       if (!cursor) return;
       rx += (px - rx) * 0.16; ry += (py - ry) * 0.16;
-      dx += (px - dx) * 0.18; dy += (py - dy) * 0.18;
       dot.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
       ring.style.transform = 'translate3d(' + rx.toFixed(2) + 'px,' + ry.toFixed(2) + 'px,0)';
-      if (disc) disc.style.transform = 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0)';
     };
     addTick(cursorTick);
-    w.addEventListener('scroll', function () {
-      if (!cursor || !pointerIn) return;
-      var el = d.elementFromPoint(px, py);
-      var v = viewTarget(el);
-      overView = !!v;
-      cursor.classList.toggle('is-hidden', overView);
-      if (disc) disc.classList.toggle('is-on', overView);
-    }, { passive: true });
     cursor._off = function () {
       d.removeEventListener('pointermove', onMove);
       d.removeEventListener('pointerdown', onDown);
