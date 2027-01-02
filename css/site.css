@@ -283,16 +283,22 @@ html.is-scrolled .site-header::before { opacity: 1; }
 .brand {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 48px; height: 40px;
-  border: 1px solid var(--line-2);
+  gap: 11px;
   border-radius: var(--r-xs);
   color: var(--ink);
-  font-weight: 500;
-  font-size: 15px;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  white-space: nowrap;
   text-decoration: none;
-  background: rgba(7, 20, 15, 0.4);
+  perspective: 240px;
+}
+.brand__mark { display: block; flex: none; width: auto; height: 36px; }
+@media (max-width: 767px) { .brand { gap: 9px; font-size: 17px; } .brand__mark { height: 32px; } }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.calm) .brand__mark { transition: transform 600ms var(--ease-out); }
+  html:not(.calm) .brand:hover .brand__mark { transform: rotateY(-38deg) rotateX(14deg) scale(1.06); }
 }
 .pillnav { display: none; justify-self: center; }
 .pillnav ul {
