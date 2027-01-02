@@ -19,8 +19,8 @@
 <script>(function(h){try{var n=sessionStorage.getItem('fa-curtain');if(n){sessionStorage.removeItem('fa-curtain');if(!h.classList.contains('calm')){h.style.setProperty('--curtain-name',JSON.stringify(n));h.classList.add('curtain-in')}}}catch(e){}})(document.documentElement);</script>
 <script>if(location.protocol!=='file:'){['instrument-sans','instrument-serif-italic'].forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='fonts/'+f+'.woff2';document.head.appendChild(l)})}</script>
 <link rel="stylesheet" href="css/tokens.css?v=10">
-<link rel="stylesheet" href="css/site.css?v=11">
-<link rel="stylesheet" href="css/motion.css?v=10">
+<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/motion.css?v=10"><link rel="stylesheet" href="css/transitions.css?v=5">
 <link rel="canonical" href="https://buildsbyfarhan.github.io/placefy.html">
 <meta property="og:url" content="https://buildsbyfarhan.github.io/placefy.html">
 </head>
@@ -50,7 +50,7 @@
 <div class="stack " data-stack><p class="stack__label">Stack</p><div class="stack__viewport"><div class="stack__belt"><ul class="stack__track" aria-label="Placefy stack"><li class="stack__chip">Flutter</li><li class="stack__chip">Dart</li><li class="stack__chip">Supabase</li><li class="stack__chip">Row-level security</li><li class="stack__chip">Figma</li><li class="stack__chip">Figma Dev Mode</li><li class="stack__chip">Stripe (test mode)</li><li class="stack__chip">TestFlight</li><li class="stack__chip">iOS</li></ul></div></div></div>
 </div>
 <div class="case-hero__media"><span class="case-hero__glow" aria-hidden="true"></span><div class="plate plate-shots"><img class="shot shot-phone" src="assets/shot-placefy-new-start.jpg" width="440" height="952" alt="Placefy, the new dark design: choose user or business" loading="lazy" decoding="async"><img class="shot shot-phone shot-up" src="assets/shot-placefy-new-welcome.jpg" width="440" height="952" alt="Placefy, the new dark design: welcome screen" loading="lazy" decoding="async"></div></div>
-</div></div></section><section class="ba section" aria-labelledby="ba-title"><div class="wrap">
+</div></div></section><section class="ba section t-sheet" aria-labelledby="ba-title"><div class="wrap">
 <h2 id="ba-title" class="display display-section rv-lines"><span class="line"><span class="line__in" style="--li:0">The redesign, </span></span><span class="line"><span class="line__in" style="--li:1"><em class="accent">before and after.</em></span></span></h2>
 <p class="display__sub rv">Placefy moved from a light design to a dark one in late 2026. Same features, a visual change only, one screen at a time.</p>
 <div class="ba__grid">
@@ -58,7 +58,7 @@
 <figure class="ba__col ba__col-after rv"><figcaption><span class="ba__tag ba__tag-on">After</span><span class="ba__cap">The dark design I made: welcome and start screens from the preview build, and Home from the design file</span></figcaption><div class="ba__row"><img class="ba__shot" src="assets/shot-placefy-new-welcome.jpg" width="440" height="952" alt="Placefy after: the dark welcome screen" loading="lazy" decoding="async"><img class="ba__shot" src="assets/shot-placefy-new-start.jpg" width="440" height="952" alt="Placefy after: the dark screen for choosing user or business" loading="lazy" decoding="async"><img class="ba__shot" src="assets/shot-placefy-v3.jpg" width="376" height="844" alt="Placefy after: the dark home screen, from the design file" loading="lazy" decoding="async"></div></figure>
 </div>
 <div class="ba__note rv"><p class="ba__note-h">My part</p><p>I made the dark design. The light design before it was built by Imran. Mine started on 25 Nov 2026 with one question: what sits behind the glass on Home? The answer agreed with the founder: the photo of the highlighted venue or event, with a gradient as the fallback, and never the logo as a background. Glass stays on navigation, chips and buttons only.</p></div>
-</div></section><section class="roles-sec section band-2" aria-labelledby="roles-title" style="padding-block:clamp(72px,9vw,128px)"><div class="wrap">
+</div></section><section class="roles-sec section band-2 t-frame" aria-labelledby="roles-title" style="padding-block:clamp(72px,9vw,128px)"><div class="wrap">
 <h2 id="roles-title" class="display display-section rv-lines"><span class="line"><span class="line__in" style="--li:0">One app, </span></span><span class="line"><span class="line__in" style="--li:1"><em class="accent">five roles plus admin.</em></span></span></h2>
 <p class="display__sub rv">Each kind of account gets its own role. The web and iOS apps share one API contract.</p>
 <ol class="roles rv"><li class="chip"><span class="chip__num">01</span>Users</li><li class="chip"><span class="chip__num">02</span>Venue owners</li><li class="chip"><span class="chip__num">03</span>Venue staff</li><li class="chip"><span class="chip__num">04</span>Quiz master</li><li class="chip"><span class="chip__num">05</span>Event organizer</li><li class="chip"><span class="chip__num">06</span>Admin</li></ol>
@@ -66,7 +66,7 @@
 <h2 id="tl-title" class="display display-section rv-lines"><span class="line"><span class="line__in" style="--li:0">How it was <em class="accent">built.</em></span></span></h2>
 <p class="display__sub rv">Through 2026, with the dark redesign from late November.</p>
 <ol class="tl"><li class="tl__item rv"><span class="tl__dot" aria-hidden="true"><span class="tl__dot-fill"></span></span><p class="tl__date">Step 1</p><h3 class="tl__title">Design first</h3><p class="tl__text">Figma is the source of truth for every screen.</p></li><li class="tl__item rv"><span class="tl__dot" aria-hidden="true"><span class="tl__dot-fill"></span></span><p class="tl__date">Step 2</p><h3 class="tl__title">Built 1:1</h3><p class="tl__text">Screens are built 1:1 from the design file, through Figma Dev Mode.</p></li><li class="tl__item rv"><span class="tl__dot" aria-hidden="true"><span class="tl__dot-fill"></span></span><p class="tl__date">Step 3</p><h3 class="tl__title">One contract</h3><p class="tl__text">Web and iOS share one API contract.</p></li><li class="tl__item rv"><span class="tl__dot" aria-hidden="true"><span class="tl__dot-fill"></span></span><p class="tl__date">Step 4</p><h3 class="tl__title">Security pass</h3><p class="tl__text">Row-level security on every table.</p></li><li class="tl__item rv"><span class="tl__dot" aria-hidden="true"><span class="tl__dot-fill"></span></span><p class="tl__date">Step 5</p><h3 class="tl__title">Founder review</h3><p class="tl__text">TestFlight builds go to the founder for review.</p></li></ol>
-</div></section><section class="got-sec section band-2" aria-labelledby="got-title"><div class="wrap">
+</div></section><section class="got-sec section band-2 t-light" aria-labelledby="got-title"><div class="wrap">
 <h2 id="got-title" class="display display-section rv-lines"><span class="line"><span class="line__in" style="--li:0">What the founder <em class="accent">got.</em></span></span></h2>
 <ul class="got"><li class="got__item rv" style="--rv-i:0"><p class="got__num">01</p><p class="got__fig">1:1</p><h3>Screens that match the design</h3><p>Every screen is built 1:1 from the Figma file.</p></li><li class="got__item rv" style="--rv-i:1"><p class="got__num">02</p><h3>One app for every role</h3><p>Users, venue owners, venue staff, quiz masters and event organizers, plus an admin.</p></li><li class="got__item rv" style="--rv-i:2"><p class="got__num">03</p><h3>Promoted events, ready for payments</h3><p>Stripe is set up in test mode for promoted events.</p></li><li class="got__item rv" style="--rv-i:3"><p class="got__num">04</p><h3>Builds to try on a phone</h3><p>TestFlight builds for review. The iOS build is in testing now.</p></li></ul>
 </div></section><section class="human" aria-labelledby="human-title"><div class="human__glow" aria-hidden="true"></div><div class="wrap">
@@ -112,7 +112,7 @@
 </footer>
 <nav class="dock" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="work.html" aria-current="page">Work</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/site.js?v=2" defer></script>
+<script src="js/site.js?v=3" defer></script>
 <script src="js/case.js" defer></script>
-</body>
+<script src="js/transitions.js?v=3" defer></script></body>
 </html>

@@ -19,8 +19,8 @@
 <script>(function(h){try{var n=sessionStorage.getItem('fa-curtain');if(n){sessionStorage.removeItem('fa-curtain');if(!h.classList.contains('calm')){h.style.setProperty('--curtain-name',JSON.stringify(n));h.classList.add('curtain-in')}}}catch(e){}})(document.documentElement);</script>
 <script>if(location.protocol!=='file:'){['instrument-sans','instrument-serif-italic'].forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='fonts/'+f+'.woff2';document.head.appendChild(l)})}</script>
 <link rel="stylesheet" href="css/tokens.css?v=10">
-<link rel="stylesheet" href="css/site.css?v=11">
-<link rel="stylesheet" href="css/motion.css?v=10">
+<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/motion.css?v=10"><link rel="stylesheet" href="css/transitions.css?v=5">
 <link rel="canonical" href="https://buildsbyfarhan.github.io/contact.html">
 <meta property="og:url" content="https://buildsbyfarhan.github.io/contact.html">
 </head>
@@ -41,7 +41,7 @@
 <p class="eyebrow eyebrow-accent">Contact</p>
 <h1 class="display display-page"><span class="line"><span class="line__in" style="--li:0">Tell me what you </span></span><span class="line"><span class="line__in" style="--li:1">need <em class="accent">built.</em></span></span></h1>
 <p class="page-hero__sub">An automation, a website, an app, an AI tool, or something you can't name yet. Describe the problem in your own words and I'll work out what to build.</p>
-</div></section><section class="pf" aria-labelledby="pf-title"><div class="wrap"><div class="pf__grid">
+</div></section><section class="pf t-sheet" aria-labelledby="pf-title"><div class="wrap"><div class="pf__grid">
 <form class="pf__form rv" data-pf novalidate>
 <h2 class="pf__h" id="pf-title">Describe the project</h2>
 <fieldset><legend>What is it about? Pick any that fit.</legend><div class="pf__types"><label class="pf__type"><input type="checkbox" name="type" id="pf-t0" value="Automate something"><span>Automate something</span></label><label class="pf__type"><input type="checkbox" name="type" id="pf-t1" value="Website or online shop"><span>Website or online shop</span></label><label class="pf__type"><input type="checkbox" name="type" id="pf-t2" value="Mobile or web app"><span>Mobile or web app</span></label><label class="pf__type"><input type="checkbox" name="type" id="pf-t3" value="Something with AI"><span>Something with AI</span></label><label class="pf__type"><input type="checkbox" name="type" id="pf-t4" value="Fix or improve what I have"><span>Fix or improve what I have</span></label><label class="pf__type"><input type="checkbox" name="type" id="pf-t5" value="Partner on an idea"><span>Partner on an idea</span></label><label class="pf__type"><input type="checkbox" name="type" id="pf-t6" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
@@ -55,7 +55,7 @@
 <p class="pf__msg" data-msg></p>
 <div class="pf__send"><a class="btn btn-primary" data-wa href="https://wa.me/923140949649" target="_blank" rel="noopener">Open in WhatsApp<span class="sr-only"> (opens in a new tab)</span></a><a class="btn pf__alt" data-ml href="mailto:farhan.the.dev32@gmail.com">Open in email</a><button type="button" class="btn pf__alt" data-cp>Copy text</button></div>
 <p class="pf__foot" data-pfnote aria-live="polite">Nothing is sent until you press send in WhatsApp or your email app.</p></div>
-</div></div></section><section aria-label="Ways to reach me"><div class="wrap"><div class="contact-grid">
+</div></div></section><section class="t-frame" aria-label="Ways to reach me"><div class="wrap"><div class="contact-grid">
 <div class="ccard ccard-email rv">
 <p class="eyebrow">Email</p>
 <div class="ccard__rule"></div>
@@ -93,8 +93,8 @@
 </footer>
 <nav class="dock" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/site.js?v=2" defer></script>
+<script src="js/site.js?v=3" defer></script>
 <script src="js/contact.js" defer></script>
 <script src="js/project-form.js?v=2" defer></script>
-</body>
+<script src="js/transitions.js?v=3" defer></script></body>
 </html>

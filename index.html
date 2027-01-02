@@ -19,8 +19,8 @@
 <script>(function(h){try{var n=sessionStorage.getItem('fa-curtain');if(n){sessionStorage.removeItem('fa-curtain');if(!h.classList.contains('calm')){h.style.setProperty('--curtain-name',JSON.stringify(n));h.classList.add('curtain-in')}}}catch(e){}})(document.documentElement);</script>
 <script>if(location.protocol!=='file:'){['instrument-sans','instrument-serif-italic'].forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='fonts/'+f+'.woff2';document.head.appendChild(l)})}</script>
 <link rel="stylesheet" href="css/tokens.css?v=10">
-<link rel="stylesheet" href="css/site.css?v=11">
-<link rel="stylesheet" href="css/motion.css?v=10">
+<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/motion.css?v=10"><link rel="stylesheet" href="css/transitions.css?v=5">
 <link rel="canonical" href="https://buildsbyfarhan.github.io/">
 <meta property="og:url" content="https://buildsbyfarhan.github.io/">
 </head>
@@ -62,7 +62,7 @@
 </div>
 </div></div>
 <span class="hero__cue" aria-hidden="true"><span></span></span>
-</section><div class="withstrip stack" data-stack data-stack-speed="3" data-stack-min="40">
+</section><div class="withstrip stack t-sheet" data-stack data-stack-speed="3" data-stack-min="40">
 <p class="withstrip__label">Built with</p>
 <div class="stack__viewport"><div class="stack__belt"><ul class="stack__track" aria-label="Tools I build with"><li class="stack__chip">n8n</li><li class="stack__chip">Gemini</li><li class="stack__chip">Supabase</li><li class="stack__chip">Postgres</li><li class="stack__chip">pgvector</li><li class="stack__chip">Gmail API</li><li class="stack__chip">WhatsApp Cloud API</li><li class="stack__chip">Twilio</li><li class="stack__chip">Docker</li><li class="stack__chip">Cloudflare tunnel</li><li class="stack__chip">Python</li><li class="stack__chip">TensorFlow</li><li class="stack__chip">Next.js</li><li class="stack__chip">Flutter</li><li class="stack__chip">Lovable</li><li class="stack__chip">Framer</li><li class="stack__chip">GitHub</li></ul></div></div>
 </div><section class="try section" id="try" aria-labelledby="try-title" data-try><div class="wrap">
@@ -100,7 +100,7 @@
 <h2 id="intro-title" class="sr-only">In plain words</h2>
 <p class="intro__statement rv">I build whatever the job needs: automation, websites, apps or AI. You bring the problem. I design it, build it and put it live. <span class="intro__soft">So far that has meant an AI marketplace, a news platform, a city app, ten business automations and a bot that plays Street Fighter.</span></p>
 <div class="stats"><div class="stat rv" style="--rv-i:0"><span class="stat__pre"></span><p class="stat__fig">8</p><p class="stat__label">Projects, from an AI platform to a mobile app</p><p class="stat__src mono">2025 to 2026</p></div><div class="stat rv" style="--rv-i:1"><span class="stat__pre"></span><p class="stat__fig" role="img" aria-label="10"><span class="stat__num">10</span></p><p class="stat__label">Business automations built, working as one suite</p><p class="stat__src mono">Automation suite · n8n</p></div><div class="stat rv" style="--rv-i:2"><span class="stat__pre">about</span><p class="stat__fig" role="img" aria-label="about 347,000"><span class="stat__num">347</span><span class="stat__unit">K</span></p><p class="stat__label">Frames recorded overnight for our Model Kombat bot</p><p class="stat__src mono">NaSCon'26 · Top 4 with Imran</p></div><div class="stat rv" style="--rv-i:3"><span class="stat__pre"></span><p class="stat__fig" role="img" aria-label="1.7 seconds"><span class="stat__num">1.7</span><span class="stat__unit">s</span></p><p class="stat__label">Updater homepage first paint after the new design went live</p><p class="stat__src mono">Updater.sk · was 29 s</p></div></div>
-</div></section><section class="work-index section" aria-labelledby="work-title"><div class="wrap">
+</div></section><section class="work-index section t-iris" aria-labelledby="work-title"><div class="wrap">
 <div class="head head-center"><p class="eyebrow eyebrow-center rv">Selected work · 2025 to 2026</p>
 <h2 id="work-title" class="display display-section display-center rv-lines"><span class="line"><span class="line__in" style="--li:0">Eight projects, </span></span><span class="line"><span class="line__in" style="--li:1"><em class="accent">no two alike.</em></span></span></h2>
 <p class="display__sub rv">An AI platform, a news site, a mobile app, business automation, a chat assistant and a game-playing bot.</p></div>
@@ -162,7 +162,7 @@
 <span class="prow__year mono">2026</span>
 </li></ol>
 <div class="work-index__more rv"><a class="btn btn-blue" href="work.html">See all the work <span aria-hidden="true">→</span></a></div>
-</div></section><section class="build section" aria-labelledby="build-title"><div class="wrap">
+</div></section><section class="build section t-light" aria-labelledby="build-title"><div class="wrap">
 <div class="head"><p class="eyebrow eyebrow-dot rv">Services</p>
 <h2 id="build-title" class="display display-section rv-lines"><span class="line"><span class="line__in" style="--li:0">Whatever <em class="accent">you need.</em></span></span></h2>
 <p class="display__sub rv">These are the usual starting points. If yours isn't here, ask me anyway.</p></div>
@@ -180,7 +180,7 @@
 </ul>
 </div>
 <p class="skills__more rv"><a class="link-arrow" href="about.html#toolbox">See every skill, with the project where I used it <span class="ar" aria-hidden="true">→</span></a></p>
-</div></section><section class="process section band-2" aria-labelledby="process-title" data-process><div class="wrap">
+</div></section><section class="process section band-2 t-frame" aria-labelledby="process-title" data-process><div class="wrap">
 <div class="head head-center"><p class="eyebrow eyebrow-center rv">How I build</p>
 <h2 id="process-title" class="display display-section display-center rv-lines"><span class="line"><span class="line__in" style="--li:0">From the rules </span></span><span class="line"><span class="line__in" style="--li:1"><em class="accent">to production.</em></span></span></h2>
 <p class="display__sub rv">Seven habits, the same on every build. Production-grade from the first workflow.</p></div>
@@ -232,8 +232,8 @@
 </footer>
 <nav class="dock" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/site.js?v=2" defer></script>
+<script src="js/site.js?v=3" defer></script>
 <script src="js/try.js?v=3" defer></script>
-<script src="js/home.js?v=5" defer></script>
+<script src="js/home.js?v=7" defer></script><script src="js/transitions.js?v=3" defer></script>
 </body>
 </html>
