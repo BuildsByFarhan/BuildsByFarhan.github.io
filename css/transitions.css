@@ -1,0 +1,85 @@
+/* Section transitions. Layers are added by transitions.js; without it, or with reduced motion, each section is simply shown in its finished state. */
+.t-light {
+  --bg: #EEFFF6; --bg-2: #E0F7EB; --panel: #DDF6E9; --panel-2: #CFEFDF;
+  --line: rgba(7, 52, 35, 0.16); --line-2: rgba(7, 52, 35, 0.28); --line-strong: #0A6B42;
+  --ink: #07140F; --text: #17402E; --muted: #2F5E48; --faint: #38674F; --accent: #0A6B42; --gold: #0A6B42; --focus: #0A5C3A;
+  color: var(--text);
+}
+.t-light.t-light { background: #EEFFF6; }
+.t-light .acc__item:first-child > .acc__sum { border-top-color: rgba(7, 20, 15, 0.55); }
+.t-light .acc__icon .fill { background: #0A6B42; }
+.t-light .acc__item[open] .acc__icon .bar { background: #FFFFFF; }
+.t-light .acc__diagram circle { fill: #EEFFF6; }
+.t-light .acc__diagram [stroke="#6FF2B0"] { stroke: #0A6B42; }
+.t-light .acc__item[open], .t-light .acc__item[open] > .acc__sum, .t-light .acc__item[open] > .acc__body { background-color: transparent; }
+.t-light .acc__item[open] { background: #DDF6E9; }
+.t-light .acc__item::before, .t-light .acc__item::after, .t-light .acc__sum::before, .t-light .acc::before, .t-light .acc::after, .t-light .acc__hl { background: #DDF6E9; box-shadow: none; }
+.t-frame.t-frame { background: #0F2A20; }
+
+.tr { position: absolute; pointer-events: none; z-index: 0; }
+.tr-on main { overflow-x: clip; }
+.tr-on .t-sheet, .tr-on .t-iris, .tr-on .t-light, .tr-on .t-frame, .tr-on .tr-lift { position: relative; }
+.tr-on .t-iris > :not(.tr), .tr-on .t-light > :not(.tr), .tr-on .t-frame > :not(.tr) { position: relative; z-index: 1; }
+.tr-on .tr-lift { z-index: 1; }
+
+/* Sheet: the page slides over the first screen */
+.tr-on .tr-hero { z-index: 0; transform-origin: 50% 0; will-change: transform; }
+.tr-on .t-sheet.t-sheet { z-index: 2; background: linear-gradient(#0B2219, #07140F 420px, #07140F calc(100% - 260px), rgba(7, 20, 15, 0)); border-radius: 40px 40px 0 0; margin-top: -40px; border-top: 1px solid rgba(150, 194, 170, 0.32); }
+.tr-on .withstrip.t-sheet { background: #0B2219; overflow: clip; }
+.tr-on .try { position: relative; z-index: 2; background: linear-gradient(#0B2219, #07140F 420px, #07140F calc(100% - 260px), rgba(7, 20, 15, 0)); }
+.tr-on .case-hero, .tr-on .about-hero, .tr-on .page-hero { padding-bottom: 72px; }
+
+/* Iris: a green ring opens into the section */
+.tr-on .t-iris { z-index: 0; }
+.tr-iris { left: 0; right: 0; top: -100vh; height: 240vh; overflow: clip; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 82%, transparent); }
+.tr-iris i { position: absolute; left: 50%; top: 134vh; width: 100vmax; height: 100vmax; margin: -50vmax 0 0 -50vmax; border-radius: 50%; transform: scale(0); will-change: transform; }
+.tr-iris i:first-child { background: radial-gradient(circle, #0A5237 0 45%, #0A6B42 100%); }
+.tr-iris i:last-child { background: #07140F; }
+.quote .tr-iris i { top: 120vh; }
+
+/* Light: columns rise into the section, and the dark comes back as a curve at its end */
+.tr-on .t-light.t-light { z-index: 1; margin-top: 46vh; padding-bottom: calc(var(--section-y) + 20vh); }
+.tr-sky { left: 0; right: 0; bottom: calc(100% - 1px); height: 46vh; }
+.tr-sky i { position: absolute; bottom: 0; top: 0; transform: scaleY(0); transform-origin: 50% 100%; will-change: transform; }
+.tr-arc { left: -12%; right: -12%; bottom: -1px; height: 20vh; }
+.tr-arc i { position: absolute; inset: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: #0B8A55; transform: scaleY(0); transform-origin: 50% 100%; will-change: transform; }
+.tr-arc i:last-child { background: #07140F; }
+.tr-fade { left: 0; right: 0; top: 100%; height: 60vh; background: linear-gradient(#07140F 25%, rgba(7, 20, 15, 0)); }
+
+/* Frame: the panel opens to the full width, then closes again */
+.tr-on .t-frame.t-frame { background: transparent; }
+.tr-frame { inset: 0; background: #0F2A20; will-change: clip-path; }
+
+/* Uncover: the footer is revealed from underneath */
+.tr-on .site-footer { z-index: 0; }
+.tr-on .site-footer > * { will-change: transform; }
+
+@media (max-width: 767px) {
+  .tr-on .t-sheet.t-sheet { border-radius: 26px 26px 0 0; margin-top: -26px; }
+  .tr-on .t-light.t-light { margin-top: 30vh; padding-bottom: calc(var(--section-y) + 12vh); }
+  .tr-on .case-hero, .tr-on .about-hero, .tr-on .page-hero { padding-bottom: 56px; }
+  .tr-sky { height: 30vh; }
+  .tr-arc { left: -30%; right: -30%; height: 12vh; }
+}
+
+/* Page-specific fits */
+.tr-on .cta .tr-iris { height: calc(100vh + 100%); -webkit-mask-image: linear-gradient(transparent, #000 12%); mask-image: linear-gradient(transparent, #000 12%); }
+.tr-on .pf.t-sheet { padding-top: clamp(40px, 5vw, 72px); }
+[aria-label="Ways to reach me"].t-frame { padding-block: clamp(40px, 5vw, 72px); margin-bottom: clamp(48px, 7vw, 96px); }
+.t-light .got__item { box-shadow: 0 10px 24px -18px rgba(7, 52, 35, 0.45); }
+.t-light .chip[aria-pressed="true"], .t-light .chip.is-active { background: #0A6B42; border-color: #0A6B42; color: #FFFFFF; }
+.t-light .chip[aria-pressed="true"]::before, .t-light .chip.is-active::before { opacity: 0; }
+.t-light .chip[aria-pressed="true"] .chip__num, .t-light .chip[aria-pressed="true"] .chip__count { color: #FFFFFF; }
+.t-light .tag-blue { background: #0A6B42; }
+[aria-label="Ways to reach me"] .contact-grid { margin-bottom: 0; padding-bottom: 0; }
+
+/* The cursor turns dark on light sections */
+html:has(.t-light:hover) .cursor__dot { background: #07140F; }
+html:has(.t-light:hover) .cursor__ring-in { border-color: rgba(7, 20, 15, 0.6); }
+
+/* Home: room for the sheet's overlap, so it never covers the hero buttons */
+@media (min-width: 1024px) {
+  .tr-on .hero { min-height: calc(var(--hh) - 34px); padding-bottom: calc(clamp(20px, calc(var(--hh) * 0.036), 40px) + 40px); }
+  .tr-on .hero__portrait { margin-bottom: calc(-40px - clamp(20px, calc(var(--hh) * 0.036), 40px)); }
+  .tr-on .hero__cue { bottom: 56px; }
+}

@@ -2365,3 +2365,18 @@ html:not(.js) .pf { display: none; }
 .quote .quote__text { margin: 0; }
 .quote .quote__text p { max-width: none; font-family: "Instrument Serif", Georgia, serif; font-style: italic; line-height: 1.18; color: #EEFFF6; text-wrap: balance; }
 .quote__by { margin-top: 24px; font-size: 16px; color: #A9D9C2; }
+
+/* Project rows: the picture that follows the pointer */
+.lift { position: fixed; left: 0; top: 0; z-index: 85; pointer-events: none; opacity: 0; transition: opacity 180ms var(--ease-out); will-change: transform, opacity; }
+.lift.is-on { opacity: 1; }
+.lift .plate { width: 100%; height: 100%; border-radius: var(--r-md); box-shadow: 0 34px 80px -22px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(111, 242, 176, 0.35); }
+.lift__in { width: 100%; height: 100%; }
+.lift__tag { position: absolute; z-index: 9; right: 14px; bottom: 14px; padding: 8px 14px; border-radius: 999px; background: #EEFFF6; color: #07140F; font-size: 14px; font-weight: 600; line-height: 1; }
+html.calm .lift { display: none; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  html.js:not(.calm) .prow[data-view] { cursor: pointer; }
+  html.js:not(.calm) .prow__media .plate { transition: opacity 220ms var(--ease-out); }
+  html.js:not(.calm) .prow.is-lifted .prow__media { transform: none; }
+  html.js:not(.calm) .prow.is-lifted .prow__media .plate { opacity: 0; }
+  html.js:not(.calm) .prow.is-lifted .prow__media-shadow { opacity: 0; }
+}
